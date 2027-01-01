@@ -1,26 +1,44 @@
 <?php
 
+use App\Core\Request;
 use App\Core\Router;
 use App\Core\View;
 
 Router::get('/', function () {
-    View::render('home');
+    View::title('Home');
+    View::render('home', [
+        'routes' => [
+            ['GET', '/', 'this page'],
+            ['GET', '/about', 'plain view'],
+            ['GET', '/user/profile', 'view with data'],
+            ['GET', '/user/profile/edit', 'nested path'],
+            ['POST', '/submit', 'form handler'],
+            ['GET', '/api/users', 'JSON, no layout'],
+        ],
+    ]);
 });
 
 Router::get('/about', function () {
-    echo "<h1>Hello this is About page</h1>";
+    View::title('About');
+    View::render('about');
 });
 
 Router::get('/user/profile', function () {
-    echo "<h1>User Profile</h1>";
-    echo "<h4>Iqolshoh Ilhomjonov</h4>";
-    echo "<p>Full stack developer</p>";
+    View::title('User Profile');
+    View::render('profile', [
+        'name' => 'Iqbolshoh Ilhomjonov',
+        'role' => 'Full stack developer',
+    ]);
 });
 
 Router::get('/user/profile/edit', function () {
-    echo "<h1>Edit Profile</h1>";
+    View::title('Edit Profile');
+    View::render('profile-edit');
 });
 
-Router::post('/submit', function () {
-    echo "Form Submitted ✅";
+Router::post('/submit', function (Request $request) {
+    View::title('Form Submitted');
+    View::render('submitted', [
+        'name' => trim((string) $request->input('name', '')),
+    ]);
 });

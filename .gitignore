@@ -1,28 +1,22 @@
-# 🛠 Composer `vendor/` directory should not be included
+# Composer dependencies
 /vendor/
 
-# 🛠 Cache, logs, and temporary files
-/storage/logs/
-storage/cache/
-storage/framework/sessions/
-storage/framework/views/
-storage/framework/cache/
+# Local environment
+.env
 
-# 🛠 `node_modules/` if frontend is used
-/node_modules/
+# Tests
+/.phpunit.result.cache
+/.phpunit.cache/
 
-# 🛠 IDE and OS files
-.idea/
-.vscode/
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
 *.swp
 *.swo
-*.bak
-*.tmp
-*.DS_Store
+
+# IDE and OS files
+.idea/
+.vscode/
+.DS_Store
 Thumbs.db
-
-# 🛠 Debug and error logs
-*.log
-php_errorlog
-
-file
