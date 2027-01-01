@@ -12,7 +12,7 @@
 <body class="bg-light d-flex flex-column min-vh-100">
     <nav class="navbar navbar-expand-md navbar-dark bg-dark">
         <div class="container">
-            <a class="navbar-brand fw-semibold" href="/">🔀 <?= \App\Core\View::e($appName) ?></a>
+            <a class="navbar-brand fw-semibold" href="/" style="font-size: clamp(1rem, 4vw, 1.25rem)">🔀 <?= \App\Core\View::e($appName) ?></a>
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
                 aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
