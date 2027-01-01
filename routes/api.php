@@ -1,11 +1,10 @@
 <?php
 
+use App\Core\Response;
 use App\Core\Router;
 
-$router = new Router();
-
 Router::get('/api/users', function () {
-    echo json_encode(['users' => []]);
+    Response::json(['users' => []]);
 });
 
 // Add more API routes here
